@@ -128,17 +128,18 @@ export const projects = [
     link: "https://crm.theonepeace.in",
   },
 
+  // 3. SALES & MARKETING
   {
     id: 3,
-    group: "Business Management",
-    icon: UserCheck,
-    type: "Human Resource Management",
-    title: "HRMS – Employee Management",
-    text: "A centralized employee management system that simplifies everyday HR operations. Manage employee records, attendance, leave requests, payroll and onboarding while helping HR teams reduce paperwork, avoid manual tracking and manage their workforce efficiently.",
-    tags: ["Attendance", "Leave Management", "Payroll", "Onboarding"],
-    c1: "#10B981",
-    c2: "#06B6D4",
-    link: "https://hrms.theonepeace.in",
+    group: "Sales & Marketing",
+    icon: Megaphone,
+    type: "Digital Marketing & Campaign Management",
+    title: "Campaign Marketing Suite",
+    text: "A marketing platform that helps businesses connect with customers and manage campaigns from one workspace. Create and schedule email, WhatsApp and SMS campaigns, organize customer audiences, monitor delivery and engagement, and understand campaign performance through reports and analytics.",
+    tags: ["Email & WhatsApp Marketing", "SMS", "Scheduling", "Analytics"],
+    c1: "#EC4899",
+    c2: "#F43F5E",
+    link: "https://reach.theonepeace.in",
   },
 
   // 2. EDUCATION & LEARNING
@@ -155,23 +156,11 @@ export const projects = [
     link: "https://learn.theonepeace.in",
   },
 
-  // 3. SALES & MARKETING
-  {
-    id: 5,
-    group: "Sales & Marketing",
-    icon: Megaphone,
-    type: "Digital Marketing & Campaign Management",
-    title: "Campaign Marketing Suite",
-    text: "A marketing platform that helps businesses connect with customers and manage campaigns from one workspace. Create and schedule email, WhatsApp and SMS campaigns, organize customer audiences, monitor delivery and engagement, and understand campaign performance through reports and analytics.",
-    tags: ["Email & WhatsApp Marketing", "SMS", "Scheduling", "Analytics"],
-    c1: "#EC4899",
-    c2: "#F43F5E",
-    link: "https://marketing.theonepeace.in",
-  },
+
 
   // 4. HEALTHCARE & AUTOMATION
   {
-    id: 6,
+    id: 5,
     group: "Healthcare & Automation",
     icon: Stethoscope,
     type: "Healthcare Booking Automation",
@@ -181,6 +170,19 @@ export const projects = [
     c1: "#FF7A59",
     c2: "#FBBF24",
     link: "https://doctor.theonepeace.in",
+  },
+
+  {
+    id: 6,
+    group: "Business Management",
+    icon: UserCheck,
+    type: "Human Resource Management",
+    title: "HRMS – Employee Management",
+    text: "A centralized employee management system that simplifies everyday HR operations. Manage employee records, attendance, leave requests, payroll and onboarding while helping HR teams reduce paperwork, avoid manual tracking and manage their workforce efficiently.",
+    tags: ["Attendance", "Leave Management", "Payroll", "Onboarding"],
+    c1: "#10B981",
+    c2: "#06B6D4",
+    link: "https://hrms.theonepeace.in",
   },
 
   // 5. MOBILE & DESKTOP APPLICATIONS

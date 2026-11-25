@@ -24,7 +24,7 @@ function ProjectCard({ p }) {
         <div className="tags dark">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
         {p.link && (
           <a className="hc-link" href={p.link} target="_blank" rel="noopener noreferrer">
-            Visit live site <ArrowUpRight size={14} />
+            Visit live site <ArrowUpRight size={20} />
           </a>
         )}
       </div>
@@ -75,7 +75,7 @@ export default function Work() {
         <div className="container work-progress">
           <div className="wp-line"><motion.i style={{ scaleX: barScale }} /></div>
           <span>{projects.length} projects</span>
-          <motion.span className="wp-hint" aria-hidden="true" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity }}><ArrowRight size={16} /></motion.span>
+          <motion.span className="wp-hint" aria-hidden="true" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity }}><ArrowRight size={26} /></motion.span>
         </div>
       </div>
     </section>
