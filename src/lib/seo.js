@@ -6,6 +6,13 @@ export const SITE = {
   ogImage: "https://theonepeace.in/og-image.png",
 };
 
+export const PUBLIC_ROUTES = [
+  {
+    path: "/",
+    canonical: "https://theonepeace.in/",
+  },
+];
+
 export const ROUTE_METADATA = {
   "/": {
     title: SITE.title,
@@ -17,7 +24,6 @@ export const ROUTE_METADATA = {
   "/404": {
     title: "404 Page Not Found | The One Peace Technology Website",
     description: "This page could not be found on The One Peace Technology website. Return to the homepage to explore software, website, app and automation services.",
-    canonical: "https://theonepeace.in/",
     robots: "noindex, follow",
   },
 };

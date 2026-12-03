@@ -1,0 +1,24 @@
+# UNTESTED - Hostinger Apache configuration
+# Test with: curl -I https://theonepeace.in/
+# Test variants with: curl -I http://theonepeace.in/
+# and: curl -I https://www.theonepeace.in/
+
+RewriteEngine On
+
+# Redirect www to the apex domain
+RewriteCond %{HTTP_HOST} ^www\.theonepeace\.in$ [NC]
+RewriteRule ^ https://theonepeace.in%{REQUEST_URI} [L,R=301]
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Canonical trailing-slash policy
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteRule ^(.*)$ /$1/ [L,R=301]
+
+# Custom 404 document
+ErrorDocument 404 /404.html

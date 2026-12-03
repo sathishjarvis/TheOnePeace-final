@@ -6,7 +6,7 @@ export default function Seo({
   description,
   canonical,
   robots = "index, follow, max-image-preview:large, max-snippet:-1",
-  ogImage = SITE.ogImage,
+  ogImage,
   schema,
 }) {
   return (
@@ -16,13 +16,13 @@ export default function Seo({
         <meta name="description" content={description} />
         <meta name="author" content={SITE.name} />
         <meta name="robots" content={robots} />
-        <link rel="canonical" href={canonical} />
+        {canonical && <link rel="canonical" href={canonical} />}
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE.name} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content={canonical} />
+        {canonical && <meta property="og:url" content={canonical} />}
         {ogImage && <meta property="og:image" content={ogImage} />}
         {ogImage && <meta property="og:image:width" content="1200" />}
         {ogImage && <meta property="og:image:height" content="630" />}
