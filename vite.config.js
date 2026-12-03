@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { PUBLIC_ROUTES, SITE } from './src/lib/seo.js'
+import { PUBLIC_ROUTES, ROUTES, SITE } from './src/lib/seo.js'
 
 function generateSeoFiles() {
   return {
@@ -32,6 +32,6 @@ export default defineConfig({
   plugins: [react(),tailwindcss(),generateSeoFiles()],
   ssgOptions: {
     dirStyle: "flat",
-    includedRoutes: () => ["/", "/404"],
+    includedRoutes: () => [...ROUTES.map(({ path }) => path), "/404"],
   },
 })

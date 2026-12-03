@@ -6,8 +6,9 @@ import { SECTION_IDS, marqueeItems } from "./lib/content";
 import useActiveSection from "./hooks/useActiveSection";
 
 import Seo from "./components/Seo";
-import { buildOrganizationGraph, getRouteMetadata } from "./lib/seo";
+import { buildOrganizationGraph, getRouteMetadata, ROUTES } from "./lib/seo";
 import { faqs } from "./lib/content";
+import SEOPage from "./pages/SEOPage";
 import CursorGlow from "./components/CursorGlow";
 import Loader from "./components/Loader";
 import ScrollProgress from "./components/ScrollProgress";
@@ -91,8 +92,16 @@ export function NotFoundPage() {
   );
 }
 
+const pageComponent = (pageKey) => function RoutePage() {
+  return <SEOPage pageKey={pageKey} />;
+};
+
 export const routes = [
   { path: "/", Component: HomePage },
   { path: "/404", Component: NotFoundPage },
+  ...ROUTES.filter(({ page }) => page).map(({ path, page }) => ({
+    path,
+    Component: pageComponent(page),
+  })),
   { path: "*", Component: NotFoundPage },
 ];
