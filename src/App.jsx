@@ -6,6 +6,8 @@ import { SECTION_IDS, marqueeItems } from "./lib/content";
 import useActiveSection from "./hooks/useActiveSection";
 
 import Seo from "./components/Seo";
+import { buildOrganizationGraph, getRouteMetadata } from "./lib/seo";
+import { faqs } from "./lib/content";
 import CursorGlow from "./components/CursorGlow";
 import Loader from "./components/Loader";
 import ScrollProgress from "./components/ScrollProgress";
@@ -34,13 +36,15 @@ export function HomePage() {
   const openModal = useCallback(() => setModal(true), []);
   const closeModal = useCallback(() => setModal(false), []);
   const finishLoading = useCallback(() => setLoading(false), []);
+  const seo = getRouteMetadata("/");
+  const schema = buildOrganizationGraph(faqs);
 
   return (
     /* reducedMotion="user": people who turn off animations in their device settings get a calm site */
     <MotionConfig reducedMotion="user">
       <div className="app">
         <a className="skip-link" href="#main">Skip to content</a>
-        <Seo />
+        <Seo {...seo} schema={schema} />
         <CursorGlow />
         <AnimatePresence>{loading && <Loader onDone={finishLoading} />}</AnimatePresence>
 
@@ -72,18 +76,23 @@ export function HomePage() {
 }
 
 export function NotFoundPage() {
+  const seo = getRouteMetadata("/404");
   return (
-    <main id="main" className="app" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "48px 24px", textAlign: "center" }}>
-      <div>
-        <h1>Page not found</h1>
-        <p>The page you requested may have moved or no longer exists.</p>
-        <a className="btn primary" href="/">Return to homepage</a>
-      </div>
-    </main>
+    <>
+      <Seo {...seo} />
+      <main id="main" className="app" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "48px 24px", textAlign: "center" }}>
+        <div>
+          <h1>Page not found</h1>
+          <p>The page you requested may have moved or no longer exists.</p>
+          <a className="btn primary" href="/">Return to homepage</a>
+        </div>
+      </main>
+    </>
   );
 }
 
 export const routes = [
   { path: "/", Component: HomePage },
+  { path: "/404", Component: NotFoundPage },
   { path: "*", Component: NotFoundPage },
 ];
