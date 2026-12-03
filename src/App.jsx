@@ -26,7 +26,7 @@ import ContactModal from "./components/ContactModal";
 import Footer from "./components/Footer";
 import FloatingButtons from "./components/FloatingButtons";
 
-export default function App() {
+export function HomePage() {
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -70,3 +70,20 @@ export default function App() {
     </MotionConfig>
   );
 }
+
+export function NotFoundPage() {
+  return (
+    <main id="main" className="app" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "48px 24px", textAlign: "center" }}>
+      <div>
+        <h1>Page not found</h1>
+        <p>The page you requested may have moved or no longer exists.</p>
+        <a className="btn primary" href="/">Return to homepage</a>
+      </div>
+    </main>
+  );
+}
+
+export const routes = [
+  { path: "/", Component: HomePage },
+  { path: "*", Component: NotFoundPage },
+];

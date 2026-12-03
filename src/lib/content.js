@@ -202,9 +202,9 @@ export const projects = [
 
 
 export const stats = [
-  { num: 40, suffix: "+", label: "Projects delivered" },
-  { num: 25, suffix: "+", label: "Happy clients" },
-  { num: 100, suffix: "%", label: "Client satisfaction" },
+  { num: null, suffix: "", label: "TODO: Verified projects delivered" },
+  { num: null, suffix: "", label: "TODO: Verified happy clients" },
+  { num: null, suffix: "", label: "TODO: Verified client satisfaction" },
   { num: 4, suffix: "+", label: "Years of experience" },
 ];
 
@@ -225,10 +225,10 @@ export const faqs = [
 ];
 
 export const trust = [
-  { icon: Star, label: "5.0 client rating" },
-  { icon: Zap, label: "On-time delivery" },
+  { icon: Star, label: "TODO: Verified client rating" },
+  { icon: Zap, label: "TODO: Verified on-time delivery" },
   { icon: Shield, label: "Secure by default" },
-  { icon: Globe, label: "50+ clients worldwide" },
+  { icon: Globe, label: "TODO: Verified clients worldwide" },
 ];
 
 export const heroChips = [

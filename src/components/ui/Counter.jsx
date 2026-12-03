@@ -6,7 +6,7 @@ export default function Counter({ to, suffix = "" }) {
   const inView = useInView(ref, { once: true });
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || typeof to !== "number") return;
     const c = animate(0, to, { duration: 2.2, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, to]);

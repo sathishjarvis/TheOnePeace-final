@@ -7,7 +7,9 @@ const MIN_TIME = 1000;
 export default function Loader({ onDone }) {
   const [progress, setProgress] = useState(0);
   const [minDone, setMinDone] = useState(false);
-  const [pageReady, setPageReady] = useState(document.readyState === "complete");
+  const [pageReady, setPageReady] = useState(
+    typeof document !== "undefined" && document.readyState === "complete",
+  );
 
   useEffect(() => {
     const onLoad = () => setPageReady(true);
