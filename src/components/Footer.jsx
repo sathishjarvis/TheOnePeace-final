@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
-import logo from "../assets/theonepeacefinallogo.png";
+import logo from "../assets/theonepeacefinallogo.webp";
 import {
   FiInstagram,
   FiTwitter,
@@ -41,6 +41,9 @@ export default function Footer() {
               src={logo}
               alt="The One Peace Technology"
               loading="lazy"
+              decoding="async"
+              width="990"
+              height="557"
             />
           </Link>
 

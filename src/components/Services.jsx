@@ -29,7 +29,14 @@ function ServiceCard({ s, i, n, progress }) {
         <div className="sc-visual">
           <i className="sc-ring a" /><i className="sc-ring b" />
           <div className="sc-glyph">
-            <img src={s.img} alt={s.title} loading="lazy" decoding="async" />
+            <img
+              src={s.img}
+              alt={s.imgAlt}
+              width={s.imgWidth}
+              height={s.imgHeight}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           {s.tags.map((t, k) => <span key={t} className={`sc-chip k${k}`}>{t}</span>)}
         </div>

@@ -14,12 +14,12 @@ import {
   SiMongodb,
   SiMysql,
 } from "react-icons/si";
-import C1 from "../assets/c1.png";
-import C2 from "../assets/c2.png";
-import C3 from "../assets/c3.png";
-import C4 from "../assets/c4.png";
-import C5 from "../assets/c5.png";
-import C6 from "../assets/c6.png";
+import C1 from "../assets/c1.webp";
+import C2 from "../assets/c2.webp";
+import C3 from "../assets/c3.webp";
+import C4 from "../assets/c4.webp";
+import C5 from "../assets/c5.webp";
+import C6 from "../assets/c6.webp";
 
 export const ease = [0.22, 1, 0.36, 1];
 export const NAV = ["services", "work", "about", "process", "contact"];
@@ -42,6 +42,9 @@ export const services = [
     icon: LayoutDashboard,
     title: "Business Software",
     img: C1,
+    imgAlt: "Illustration representing business software",
+    imgWidth: 490,
+    imgHeight: 405,
     text: "We build smart business software to manage your daily operations, customers, employees, sales and business processes in one place.",
     tags: ["ERP", "CRM", "LMS"],
     c1: "#6C5CFF",
@@ -52,6 +55,9 @@ export const services = [
     icon: Workflow,
     title: "Automation & AI Solutions",
     img: C2,
+    imgAlt: "Illustration representing workflow automation and AI",
+    imgWidth: 529,
+    imgHeight: 461,
     text: "We automate repetitive tasks and build AI-powered solutions that save time, reduce manual work and make your business more efficient.",
     tags: ["AI Agents", "Automation", "Workflows"],
     c1: "#FF7A59",
@@ -62,6 +68,9 @@ export const services = [
     icon: Megaphone,
     title: "Digital Marketing Solutions",
     img: C3,
+    imgAlt: "Illustration representing digital marketing tools",
+    imgWidth: 487,
+    imgHeight: 385,
     text: "We help businesses reach more customers through email campaigns, WhatsApp marketing, lead management and marketing automation.",
     tags: ["Email Marketing", "WhatsApp", "Campaigns"],
     c1: "#0EA5E9",
@@ -72,6 +81,9 @@ export const services = [
     icon: ShoppingCart,
     title: "Websites & E-Commerce",
     img: C4,
+    imgAlt: "Illustration representing website and e-commerce development",
+    imgWidth: 549,
+    imgHeight: 442,
     text: "We design and develop modern websites and online stores that showcase your brand, attract customers and help you sell online.",
     tags: ["Websites", "Online Stores", "Payments"],
     c1: "#A855F7",
@@ -82,6 +94,9 @@ export const services = [
     icon: MonitorSmartphone,
     title: "Mobile & Desktop Applications",
     img: C5,
+    imgAlt: "Illustration representing mobile and desktop applications",
+    imgWidth: 492,
+    imgHeight: 424,
     text: "We create powerful mobile and desktop applications that make your services accessible across Android, iOS, Windows and macOS.",
     tags: ["Android", "iOS", "Desktop Apps"],
     c1: "#10B981",
@@ -92,6 +107,9 @@ export const services = [
     icon: MonitorSmartphone,
     title: "Cloud & DevOps Solutions",
     img: C6,
+    imgAlt: "Illustration representing cloud and DevOps services",
+    imgWidth: 485,
+    imgHeight: 445,
     text: "We deploy, host and maintain applications on the cloud, ensuring better performance, security, scalability and reliability.",
     tags: ["Cloud Hosting", "Deployment", "Maintenance"],
     c1: "#D946EF",

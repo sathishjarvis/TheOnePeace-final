@@ -9,6 +9,8 @@ import Seo from "./components/Seo";
 import { buildOrganizationGraph, getRouteMetadata, ROUTES } from "./lib/seo";
 import { faqs } from "./lib/content";
 import SEOPage from "./pages/SEOPage";
+import heroImage from "./assets/laptop-og.webp";
+import companyLogo from "./assets/toplogo.webp";
 import CursorGlow from "./components/CursorGlow";
 import Loader from "./components/Loader";
 import ScrollProgress from "./components/ScrollProgress";
@@ -38,14 +40,14 @@ export function HomePage() {
   const closeModal = useCallback(() => setModal(false), []);
   const finishLoading = useCallback(() => setLoading(false), []);
   const seo = getRouteMetadata("/");
-  const schema = buildOrganizationGraph(faqs);
+  const schema = buildOrganizationGraph(faqs, companyLogo);
 
   return (
     /* reducedMotion="user": people who turn off animations in their device settings get a calm site */
     <MotionConfig reducedMotion="user">
       <div className="app">
         <a className="skip-link" href="#main">Skip to content</a>
-        <Seo {...seo} schema={schema} />
+        <Seo {...seo} schema={schema} preloadImage={heroImage} />
         <CursorGlow />
         <AnimatePresence>{loading && <Loader onDone={finishLoading} />}</AnimatePresence>
 

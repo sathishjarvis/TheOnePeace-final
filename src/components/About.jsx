@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ease } from "../lib/content";
-import founder from "../assets/founder.png";
+import founder from "../assets/founder.webp";
 import Words from "./ui/Words";
 import Reveal from "./ui/Reveal";
 import '../styles/about.css';
@@ -75,7 +75,11 @@ export default function About() {
             {/* Founder Image */}
             <motion.img
               src={founder}
-              alt="Founder of The One Peace Technology"
+              alt="Sathish, founder and Head of Technology at The One Peace Technology"
+              width="798"
+              height="1200"
+              loading="lazy"
+              decoding="async"
               className="founder-image"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}

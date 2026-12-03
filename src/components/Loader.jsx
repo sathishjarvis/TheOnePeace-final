@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import mark from "../assets/favicon.png";
+import mark from "../assets/favicon.webp";
 
 const MIN_TIME = 1000;
 
@@ -46,7 +46,9 @@ export default function Loader({ onDone }) {
       <i className="blob b1" /><i className="blob b2" />
       <div className="ld-orbit">
         <i className="ld-ring a" /><i className="ld-ring b" /><i className="ld-ring c" />
-          <img src={mark} alt=""/>
+        <div className="ld-mark">
+          <img src={mark} alt="" width="256" height="256" loading="lazy" decoding="async" />
+        </div>
       </div>
       <p className="ld-name">THE ONE PEACE</p>
       <p className="ld-sub">Websites, Apps and Tools</p>

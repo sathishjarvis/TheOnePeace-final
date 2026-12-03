@@ -120,14 +120,14 @@ export function getRouteMetadata(pathname) {
   };
 }
 
-export function buildOrganizationGraph(faqs = []) {
+export function buildOrganizationGraph(faqs = [], logoUrl) {
   const graph = [
     {
       "@type": "Organization",
       "@id": `${SITE.url}#organization`,
       name: SITE.name,
       url: SITE.url,
-      logo: "https://theonepeace.in/toplogo.png",
+      logo: new URL(logoUrl, SITE.url).href,
       email: "sathish@theonepeace.in",
       sameAs: [
         "https://linkedin.com/in/sathish-surya",

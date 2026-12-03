@@ -30,6 +30,11 @@ export default function HeroVisual({ progress, ready, laptopImage }) {
         src={laptopImage}
         alt=""
         className="hero-center-image"
+        width="1039"
+        height="693"
+        fetchPriority="high"
+        loading="lazy"
+        decoding="async"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={
           ready

@@ -7,7 +7,7 @@ import Words from "./ui/Words";
 import MagneticButton from "./ui/MagneticButton";
 import RotatingText from "./ui/RotatingText";
 import HeroVisual from "./HeroVisual";
-import Laptop from "../assets/laptop-og.png";
+import Laptop from "../assets/laptop-og.webp";
 
 const specialties = ["LMS platforms", "CRM systems", "HRMS software", "n8n automations", "AI agents", "mobile and desktop apps"];
 const rise = (ready, delay, y = 25) => ({

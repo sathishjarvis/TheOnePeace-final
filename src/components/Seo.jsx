@@ -7,6 +7,7 @@ export default function Seo({
   canonical,
   robots = "index, follow, max-image-preview:large, max-snippet:-1",
   ogImage,
+  preloadImage,
   schema,
 }) {
   return (
@@ -17,6 +18,9 @@ export default function Seo({
         <meta name="author" content={SITE.name} />
         <meta name="robots" content={robots} />
         {canonical && <link rel="canonical" href={canonical} />}
+        {preloadImage && (
+          <link rel="preload" as="image" href={preloadImage} fetchPriority="high" />
+        )}
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE.name} />

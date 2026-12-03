@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import logo from "../assets/toplogo.png";
+import logo from "../assets/toplogo.webp";
 import { NAV, ease } from "../lib/content";
 import { go } from "../lib/scroll";
 import MagneticButton from "./ui/MagneticButton";
@@ -52,7 +52,7 @@ export default function Navbar({ active, onStart }) {
       >
         <div className="container nav">
           <Link className="brand" to="/" aria-label="The One Peace Technology, home">
-            <span className="logo"><img src={logo} alt="The One Peace Technology logo" width="120" height="58" /></span>
+            <span className="logo"><img src={logo} alt="The One Peace Technology logo" width="480" height="211" loading="lazy" /></span>
             <span className="brand-name">The One Peace Technology</span>
           </Link>
 
