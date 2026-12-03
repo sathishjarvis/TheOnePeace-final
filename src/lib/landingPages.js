@@ -284,6 +284,7 @@ export const LANDING_PAGES = {
       ["/desktop-application-development/", "Desktop applications"],
       ["/contact/", "Ask about a product"],
     ],
+    relatedHeading: "Related products and services",
     todos: [
       "TODO: Verify which entries are shipped products, client projects or demos before publishing.",
       "TODO: Add approved screenshots for each confirmed portfolio entry.",

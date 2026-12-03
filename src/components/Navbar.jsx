@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "../assets/toplogo.png";
 import { NAV, ease } from "../lib/content";
@@ -7,12 +8,23 @@ import { go } from "../lib/scroll";
 import MagneticButton from "./ui/MagneticButton";
 
 const label = (id) => id[0].toUpperCase() + id.slice(1);
+const MotionLink = motion(Link);
+const pageLinks = [
+  { to: "/software-development-pondicherry/", label: "Software development" },
+  { to: "/website-development-pondicherry/", label: "Website development" },
+  { to: "/software-company-pondicherry/", label: "Software company in Pondicherry" },
+  { to: "/software-company-auroville/", label: "Software services in Auroville" },
+  { to: "/portfolio/", label: "Portfolio and products" },
+  { to: "/contact/", label: "Contact The One Peace Technology" },
+];
 
 export default function Navbar({ active, onStart }) {
   const [menu, setMenu] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -20,7 +32,15 @@ export default function Navbar({ active, onStart }) {
     setScrolled(latest > 24);
   });
 
-  const nav = (e, id) => { e.preventDefault(); go(id); setMenu(false); };
+  const nav = (e, id) => {
+    e.preventDefault();
+    setMenu(false);
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+      return;
+    }
+    go(id);
+  };
 
   return (
     <>
@@ -31,10 +51,10 @@ export default function Navbar({ active, onStart }) {
         transition={{ duration: 0.45, ease }}
       >
         <div className="container nav">
-          <a className="brand" href="#home" onClick={(e) => nav(e, "home")} aria-label="The One Peace Technology, back to top">
+          <Link className="brand" to="/" aria-label="The One Peace Technology, home">
             <span className="logo"><img src={logo} alt="The One Peace Technology logo" width="120" height="58" /></span>
             <span className="brand-name">The One Peace Technology</span>
-          </a>
+          </Link>
 
           <nav className="nav-links" aria-label="Main">
             {NAV.map((id) => (
@@ -45,6 +65,11 @@ export default function Navbar({ active, onStart }) {
                 )}
               </a>
             ))}
+          </nav>
+
+          <nav className="nav-route-links" aria-label="Services and portfolio">
+            <Link to="/software-development-pondicherry/">Software development</Link>
+            <Link to="/portfolio/">Portfolio</Link>
           </nav>
 
           <MagneticButton className="nav-cta" onClick={onStart}>
@@ -64,6 +89,18 @@ export default function Navbar({ active, onStart }) {
               <motion.a key={id} href={`#${id}`} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} onClick={(e) => nav(e, id)}>
                 {label(id)} <ArrowUpRight size={16} />
               </motion.a>
+            ))}
+            {pageLinks.map(({ to, label: linkLabel }, i) => (
+              <MotionLink
+                key={to}
+                to={to}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: (NAV.length + i) * 0.03 }}
+                onClick={() => setMenu(false)}
+              >
+                {linkLabel} <ArrowUpRight size={16} />
+              </MotionLink>
             ))}
             <button className="mobile-cta" onClick={() => { setMenu(false); onStart(); }}>Start a project</button>
           </motion.nav>

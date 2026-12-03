@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Seo from "../components/Seo";
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import { LANDING_PAGES } from "../lib/landingPages";
 import { EMAIL, WHATSAPP } from "../lib/content";
-import { getRouteMetadata, SITE } from "../lib/seo";
+import { buildBreadcrumbSchema, getRouteMetadata, SITE } from "../lib/seo";
 
 function Breadcrumbs({ label }) {
   return (
@@ -27,13 +29,22 @@ function TodoList({ items }) {
 export default function SEOPage({ pageKey }) {
   const page = LANDING_PAGES[pageKey];
   const metadata = getRouteMetadata(`/${pageKey}/`);
+  const navigate = useNavigate();
 
   if (!page) return null;
+  const schema = buildBreadcrumbSchema(
+    metadata.canonical,
+    page.h1,
+    metadata.serviceName,
+    metadata.indexable,
+  );
 
   return (
     <>
-      <Seo {...metadata} />
-      <main className="seo-page">
+      <Seo {...metadata} schema={schema} />
+      <div className="app">
+        <Navbar active="" onStart={() => navigate("/contact/")} />
+        <main className="seo-page">
         <section className="section">
           <div className="container">
             <Breadcrumbs label={page.h1} />
@@ -62,7 +73,7 @@ export default function SEOPage({ pageKey }) {
 
         <section className="section seo-related">
           <div className="container">
-            <h2>Related pages</h2>
+            <h2>{page.relatedHeading ?? "Related services"}</h2>
             <ul>
               {page.related.map(([to, label]) => (
                 <li key={to}><Link to={to}>{label}</Link></li>
@@ -78,7 +89,9 @@ export default function SEOPage({ pageKey }) {
             <TodoList items={page.todos} />
           </div>
         </section>
-      </main>
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

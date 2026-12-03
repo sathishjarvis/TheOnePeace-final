@@ -356,7 +356,8 @@
   }
 
   .footer-big {
-    font-size: clamp(53px, 12vw, 76px);
+    white-space: normal;
+    font-size: clamp(32px, 9vw, 76px);
     letter-spacing: -0.03em;
     margin-top: 20px;
     margin-bottom:10px;

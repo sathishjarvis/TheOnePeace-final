@@ -1,39 +1,48 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
 import logo from "../assets/theonepeacefinallogo.png";
-import { WHATSAPP } from "../lib/content";
-import { go } from "../lib/scroll";
 import {
   FiInstagram,
   FiTwitter,
   FiLinkedin,
-  FiGithub,
-  FiMail,
-  FiPhone,
-  FiMessageCircle,
-  FiHeart
+  FiGithub
 } from "react-icons/fi";
+
+const MotionLink = motion(Link);
 
 export default function Footer() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"], layoutEffect: false });
   const bigY = useTransform(scrollYProgress, [0, 1], ["35%", "0%"]);
   const bigO = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
-  const quickLinks = ["Home", "Services", "Products", "About Us"];
-  const supportLinks = ["FAQ", "Privacy Policy", "Terms of Service"];
+  const serviceLinks = [
+    { label: "Software development", to: "/software-development-pondicherry/" },
+    { label: "Website development", to: "/website-development-pondicherry/" },
+    { label: "Mobile app development", to: "/mobile-app-development-pondicherry/" },
+    { label: "Desktop application development", to: "/desktop-application-development/" },
+    { label: "Billing software", to: "/billing-software/" },
+    { label: "CRM and WhatsApp solutions", to: "/crm-whatsapp-solutions/" },
+  ];
+  const companyLinks = [
+    { label: "Software company in Pondicherry", to: "/software-company-pondicherry/" },
+    { label: "Software services in Auroville", to: "/software-company-auroville/" },
+    { label: "Portfolio and products", to: "/portfolio/" },
+    { label: "Contact The One Peace Technology", to: "/contact/" },
+  ];
 
   return (
     <footer className="footer" ref={ref}>
       <div className="container footer-main">
 
         <div className="footer-brand">
-          <a href="#home" className="footer-logo">
+          <Link to="/" className="footer-logo">
             <img
               src={logo}
               alt="The One Peace Technology"
               loading="lazy"
             />
-          </a>
+          </Link>
 
           <p>
             Thoughtful software, practical automation and well-made
@@ -63,37 +72,35 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        {/* Column 2: Quick Links */}
         <div>
-          <h4 className="text-white font-semibold mb-5">Quick Links</h4>
+          <h4 className="text-white font-semibold mb-5">Services</h4>
           <ul className="space-y-3">
-            {quickLinks.map((link) => (
-              <li key={link}>
-                <motion.a
-                  href="#"
+            {serviceLinks.map(({ label, to }) => (
+              <li key={to}>
+                <MotionLink
+                  to={to}
                   whileHover={{ x: 4, color: "#ffffff" }}
                   className="text-sm inline-block transition-colors"
                 >
-                  {link}
-                </motion.a>
+                  {label}
+                </MotionLink>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Column 3: Support */}
         <div>
-          <h4 className="text-white font-semibold mb-5">Support</h4>
+          <h4 className="text-white font-semibold mb-5">Locations &amp; company</h4>
           <ul className="space-y-3">
-            {supportLinks.map((link) => (
-              <li key={link}>
-                <motion.a
-                  href="#"
+            {companyLinks.map(({ label, to }) => (
+              <li key={to}>
+                <MotionLink
+                  to={to}
                   whileHover={{ x: 4, color: "#ffffff" }}
                   className="text-sm inline-block transition-colors"
                 >
-                  {link}
-                </motion.a>
+                  {label}
+                </MotionLink>
               </li>
             ))}
           </ul>
@@ -101,7 +108,7 @@ export default function Footer() {
       </div>
 
       <motion.div className="footer-big" style={{ y: bigY, opacity: bigO }} aria-hidden="true">
-        The One Peace
+        The One Peace Technology
       </motion.div>
 
       <div className="container footer-bottom">

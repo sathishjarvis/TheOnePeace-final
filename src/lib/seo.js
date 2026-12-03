@@ -1,7 +1,7 @@
 export const SITE = {
   url: "https://theonepeace.in/",
   name: "The One Peace Technology",
-  title: "Software Company in Pondicherry & Auroville | The One Peace",
+  title: "Pondicherry Software Company | The One Peace Technology",
   description: "The One Peace Technology builds websites, mobile apps and business software for companies in Pondicherry and Auroville, India. Discuss a project with our team.",
   ogImage: "https://theonepeace.in/og-image.png",
 };
@@ -18,24 +18,27 @@ export const ROUTES = [
   },
   {
     path: "/software-development-pondicherry/",
-    title: "Software Development in Pondicherry | The One Peace",
+    title: "Pondicherry Software Development | The One Peace Technology",
     description: "Explore software, workflow automation and business applications offered by The One Peace Technology. TODO: Add verified Pondicherry project evidence.",
     robots: "noindex, follow",
     page: "software-development-pondicherry",
+    serviceName: "Software development",
   },
   {
     path: "/website-development-pondicherry/",
-    title: "Website Development in Pondicherry | The One Peace",
+    title: "Pondicherry Website Development | The One Peace Technology",
     description: "The One Peace Technology builds websites and online stores. Review the current service scope and TODO project details before publication.",
     robots: "noindex, follow",
     page: "website-development-pondicherry",
+    serviceName: "Website development",
   },
   {
     path: "/mobile-app-development-pondicherry/",
-    title: "Mobile App Development Pondicherry | The One Peace",
+    title: "Mobile Apps Pondicherry | The One Peace Technology",
     description: "The One Peace Technology develops applications for Android and iOS. TODO: Add verified mobile app examples and screenshots before indexing.",
     robots: "noindex, follow",
     page: "mobile-app-development-pondicherry",
+    serviceName: "Mobile application development",
   },
   {
     path: "/desktop-application-development/",
@@ -43,38 +46,41 @@ export const ROUTES = [
     description: "The One Peace Technology develops desktop applications for Windows and macOS. TODO: Add verified desktop project details before indexing.",
     robots: "noindex, follow",
     page: "desktop-application-development",
+    serviceName: "Desktop application development",
   },
   {
     path: "/software-company-auroville/",
-    title: "Software Company Serving Auroville | The One Peace",
+    title: "Auroville Software Company | The One Peace Technology",
     description: "See software and application services offered by The One Peace Technology in Auroville. TODO: Confirm local service details and address.",
     robots: "noindex, follow",
     page: "software-company-auroville",
   },
   {
     path: "/software-company-pondicherry/",
-    title: "Software Company in Pondicherry | The One Peace Tech",
+    title: "Pondicherry Software Company | The One Peace Technology",
     description: "Learn about business software, websites and apps from The One Peace Technology in Pondicherry. TODO: Add verified local project evidence.",
     robots: "noindex, follow",
     page: "software-company-pondicherry",
   },
   {
     path: "/billing-software/",
-    title: "Billing Software for Businesses | The One Peace Tech",
+    title: "Business Billing Software | The One Peace Technology",
     description: "Business OS brings billing, POS, invoicing, expenses, inventory and customer management together. TODO: Add verified product screenshots.",
     robots: "noindex, follow",
     page: "billing-software",
+    serviceName: "Billing software",
   },
   {
     path: "/crm-whatsapp-solutions/",
-    title: "CRM and WhatsApp Solutions | The One Peace Technology",
+    title: "CRM & WhatsApp Software | The One Peace Technology",
     description: "Explore CRM lead tracking and WhatsApp campaign capabilities described by The One Peace Technology. TODO: Add verified workflow evidence.",
     robots: "noindex, follow",
     page: "crm-whatsapp-solutions",
+    serviceName: "CRM and WhatsApp solutions",
   },
   {
     path: "/portfolio/",
-    title: "Software Portfolio and Product Work | The One Peace",
+    title: "Software Portfolio and Products | The One Peace Technology",
     description: "Review software and product descriptions currently listed by The One Peace Technology. TODO: Confirm portfolio permissions and add screenshots.",
     robots: "noindex, follow",
     page: "portfolio",
@@ -120,7 +126,6 @@ export function buildOrganizationGraph(faqs = []) {
       "@type": "Organization",
       "@id": `${SITE.url}#organization`,
       name: SITE.name,
-      alternateName: ["The One Peace", "TheOnePeace"],
       url: SITE.url,
       logo: "https://theonepeace.in/toplogo.png",
       email: "sathish@theonepeace.in",
@@ -178,4 +183,37 @@ export function buildOrganizationGraph(faqs = []) {
     "@context": "https://schema.org",
     "@graph": graph,
   };
+}
+
+export function buildBreadcrumbSchema(canonical, pageName, serviceName, indexable) {
+  const graph = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: SITE.name,
+          item: SITE.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: pageName,
+          item: canonical,
+        },
+      ],
+    },
+  ];
+
+  if (serviceName && indexable) {
+    graph.push({
+      "@type": "Service",
+      name: serviceName,
+      url: canonical,
+      provider: { "@id": `${SITE.url}#organization` },
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
 }
