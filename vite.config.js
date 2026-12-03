@@ -1,4 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -29,7 +28,7 @@ function generateSeoFiles() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),tailwindcss(),generateSeoFiles()],
+  plugins: [react(), generateSeoFiles()],
   ssgOptions: {
     dirStyle: "flat",
     includedRoutes: () => [...ROUTES.map(({ path }) => path), "/404"],

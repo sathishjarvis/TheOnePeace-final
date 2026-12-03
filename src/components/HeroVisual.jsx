@@ -33,9 +33,8 @@ export default function HeroVisual({ progress, ready, laptopImage }) {
         width="1039"
         height="693"
         fetchPriority="high"
-        loading="lazy"
         decoding="async"
-        initial={{ opacity: 0, scale: 0.8 }}
+        initial={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
         animate={
           ready
             ? { opacity: 1, scale: 1 }

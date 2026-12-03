@@ -17,7 +17,7 @@ export default function Words({ as: Tag = "h2", text, accent = "", className = "
         <span className="wmask" key={i}>
           <motion.span
             className={a ? "grad" : ""}
-            initial="hidden"
+            initial={immediate && !hold ? "show" : "hidden"}
             animate={state}
             variants={{
               hidden: { y: "115%", rotate: 4 },

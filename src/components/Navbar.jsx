@@ -46,7 +46,7 @@ export default function Navbar({ active, onStart }) {
     <>
       <motion.header
         className={`header ${scrolled ? "scrolled" : ""}`}
-        initial={{ y: "-100%" }}
+        initial={false}
         animate={{ y: hidden && !menu ? "-100%" : "0%" }}
         transition={{ duration: 0.45, ease }}
       >

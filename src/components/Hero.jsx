@@ -11,7 +11,7 @@ import Laptop from "../assets/laptop-og.webp";
 
 const specialties = ["LMS platforms", "CRM systems", "HRMS software", "n8n automations", "AI agents", "mobile and desktop apps"];
 const rise = (ready, delay, y = 25) => ({
-  initial: { opacity: 0, y },
+  initial: ready ? { opacity: 1, y: 0 } : { opacity: 0, y },
   animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y },
   transition: { duration: 0.8, delay, ease },
 });
@@ -59,7 +59,7 @@ export default function Hero({ onStart, ready }) {
           </a>
         </motion.div>
 
-        <motion.ul className="trust" initial="hidden" animate={ready ? "show" : "hidden"} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.05 } } }}>
+        <motion.ul className="trust" initial={ready ? "show" : "hidden"} animate={ready ? "show" : "hidden"} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 1.05 } } }}>
           {trust.map(({ icon: Icon, label }) => (
             <motion.li key={label} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
               <Icon size={16} /> {label}

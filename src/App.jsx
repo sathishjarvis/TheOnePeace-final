@@ -1,19 +1,16 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import "./styles/index.css";
 
 import { SECTION_IDS, marqueeItems } from "./lib/content";
 import useActiveSection from "./hooks/useActiveSection";
+import useAfterFirstPaint from "./hooks/useAfterFirstPaint";
 
 import Seo from "./components/Seo";
 import { buildOrganizationGraph, getRouteMetadata, ROUTES } from "./lib/seo";
 import { faqs } from "./lib/content";
-import SEOPage from "./pages/SEOPage";
 import heroImage from "./assets/laptop-og.webp";
 import companyLogo from "./assets/toplogo.webp";
-import CursorGlow from "./components/CursorGlow";
-import Loader from "./components/Loader";
-import ScrollProgress from "./components/ScrollProgress";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Marquee from "./components/ui/Marquee";
@@ -29,16 +26,18 @@ import AdSlot from "./components/AdSlot";
 import Contact from "./components/Contact";
 import ContactModal from "./components/ContactModal";
 import Footer from "./components/Footer";
-import FloatingButtons from "./components/FloatingButtons";
+
+const CursorGlow = lazy(() => import("./components/CursorGlow"));
+const ScrollProgress = lazy(() => import("./components/ScrollProgress"));
+const FloatingButtons = lazy(() => import("./components/FloatingButtons"));
 
 export function HomePage() {
-  const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(false);
   const active = useActiveSection(SECTION_IDS);
+  const enhancementsReady = useAfterFirstPaint();
 
   const openModal = useCallback(() => setModal(true), []);
   const closeModal = useCallback(() => setModal(false), []);
-  const finishLoading = useCallback(() => setLoading(false), []);
   const seo = getRouteMetadata("/");
   const schema = buildOrganizationGraph(faqs, companyLogo);
 
@@ -48,14 +47,17 @@ export function HomePage() {
       <div className="app">
         <a className="skip-link" href="#main">Skip to content</a>
         <Seo {...seo} schema={schema} preloadImage={heroImage} />
-        <CursorGlow />
-        <AnimatePresence>{loading && <Loader onDone={finishLoading} />}</AnimatePresence>
-
-        <ScrollProgress />
+        {enhancementsReady && (
+          <Suspense fallback={null}>
+            {window.matchMedia("(hover: hover) and (pointer: fine)").matches && <CursorGlow />}
+            <ScrollProgress />
+            <FloatingButtons />
+          </Suspense>
+        )}
         <Navbar active={active} onStart={openModal} />
 
         <main id="main" tabIndex={-1}>
-          <Hero onStart={openModal} ready={!loading} />
+          <Hero onStart={openModal} ready />
           <Marquee items={marqueeItems} />
           <Statement />
           <Services />
@@ -70,7 +72,6 @@ export function HomePage() {
         </main>
 
         <Footer />
-        <FloatingButtons />
 
         <AnimatePresence>{modal && <ContactModal onClose={closeModal} />}</AnimatePresence>
       </div>
@@ -94,16 +95,17 @@ export function NotFoundPage() {
   );
 }
 
-const pageComponent = (pageKey) => function RoutePage() {
-  return <SEOPage pageKey={pageKey} />;
-};
+const pageRoute = (path, pageKey) => ({
+  path,
+  lazy: () =>
+    import("./pages/SEOPage.jsx").then(({ default: SEOPage }) => ({
+      Component: () => <SEOPage pageKey={pageKey} />,
+    })),
+});
 
 export const routes = [
   { path: "/", Component: HomePage },
   { path: "/404", Component: NotFoundPage },
-  ...ROUTES.filter(({ page }) => page).map(({ path, page }) => ({
-    path,
-    Component: pageComponent(page),
-  })),
+  ...ROUTES.filter(({ page }) => page).map(({ path, page }) => pageRoute(path, page)),
   { path: "*", Component: NotFoundPage },
 ];
