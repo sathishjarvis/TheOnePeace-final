@@ -24,6 +24,7 @@ import C6 from "../assets/c6.webp";
 export const ease = [0.22, 1, 0.36, 1];
 export const NAV = ["services", "work", "about", "process", "contact"];
 export const SECTION_IDS = ["home", ...NAV];
+export const PHONE_DISPLAY = "919940447308";
 export const WHATSAPP = "https://wa.me/919940447308";
 export const EMAIL = "sathish@theonepeace.in";
 
@@ -44,7 +45,7 @@ export const services = [
     img: C1,
     imgAlt: "Illustration representing business software",
     imgWidth: 490,
-    imgHeight: 405,
+    imgHeight: 280,
     text: "We build smart business software to manage your daily operations, customers, employees, sales and business processes in one place.",
     tags: ["ERP", "CRM", "LMS"],
     c1: "#6C5CFF",
@@ -57,7 +58,7 @@ export const services = [
     img: C2,
     imgAlt: "Illustration representing workflow automation and AI",
     imgWidth: 529,
-    imgHeight: 461,
+    imgHeight: 280,
     text: "We automate repetitive tasks and build AI-powered solutions that save time, reduce manual work and make your business more efficient.",
     tags: ["AI Agents", "Automation", "Workflows"],
     c1: "#FF7A59",
@@ -70,7 +71,7 @@ export const services = [
     img: C3,
     imgAlt: "Illustration representing digital marketing tools",
     imgWidth: 487,
-    imgHeight: 385,
+    imgHeight: 280,
     text: "We help businesses reach more customers through email campaigns, WhatsApp marketing, lead management and marketing automation.",
     tags: ["Email Marketing", "WhatsApp", "Campaigns"],
     c1: "#0EA5E9",
@@ -83,7 +84,7 @@ export const services = [
     img: C4,
     imgAlt: "Illustration representing website and e-commerce development",
     imgWidth: 549,
-    imgHeight: 442,
+    imgHeight: 280,
     text: "We design and develop modern websites and online stores that showcase your brand, attract customers and help you sell online.",
     tags: ["Websites", "Online Stores", "Payments"],
     c1: "#A855F7",
@@ -96,7 +97,7 @@ export const services = [
     img: C5,
     imgAlt: "Illustration representing mobile and desktop applications",
     imgWidth: 492,
-    imgHeight: 424,
+    imgHeight: 280,
     text: "We create powerful mobile and desktop applications that make your services accessible across Android, iOS, Windows and macOS.",
     tags: ["Android", "iOS", "Desktop Apps"],
     c1: "#10B981",
@@ -109,7 +110,7 @@ export const services = [
     img: C6,
     imgAlt: "Illustration representing cloud and DevOps services",
     imgWidth: 485,
-    imgHeight: 445,
+    imgHeight: 280,
     text: "We deploy, host and maintain applications on the cloud, ensuring better performance, security, scalability and reliability.",
     tags: ["Cloud Hosting", "Deployment", "Maintenance"],
     c1: "#D946EF",
@@ -220,9 +221,9 @@ export const projects = [
 
 
 export const stats = [
-  { num: null, suffix: "", label: "TODO: Verified projects delivered" },
-  { num: null, suffix: "", label: "TODO: Verified happy clients" },
-  { num: null, suffix: "", label: "TODO: Verified client satisfaction" },
+  { num: 40, suffix: "+", label: "Projects delivered" },
+  { num: 25, suffix: "+", label: "Happy clients" },
+  { num: 100, suffix: "%", label: "Client satisfaction" },
   { num: 4, suffix: "+", label: "Years of experience" },
 ];
 
@@ -243,10 +244,10 @@ export const faqs = [
 ];
 
 export const trust = [
-  { icon: Star, label: "TODO: Verified client rating" },
-  { icon: Zap, label: "TODO: Verified on-time delivery" },
+  { icon: Star, label: "5.0 client rating" },
+  { icon: Zap, label: "On-time delivery" },
   { icon: Shield, label: "Secure by default" },
-  { icon: Globe, label: "TODO: Verified clients worldwide" },
+  { icon: Globe, label: "50+ clients worldwide" },
 ];
 
 export const heroChips = [

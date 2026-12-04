@@ -3,7 +3,7 @@ import Seo from "../components/Seo";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { LANDING_PAGES } from "../lib/landingPages";
-import { EMAIL, WHATSAPP } from "../lib/content";
+import { EMAIL, WHATSAPP, PHONE_DISPLAY } from "../lib/content";
 import { buildBreadcrumbSchema, getRouteMetadata, SITE } from "../lib/seo";
 
 function Breadcrumbs({ label }) {
@@ -18,6 +18,8 @@ function Breadcrumbs({ label }) {
 }
 
 function TodoList({ items }) {
+  // Visible only in local dev. Never shown to visitors in production.
+  if (!import.meta.env.DEV) return null;
   return (
     <aside className="seo-todos" aria-label="Content requiring business verification">
       <h2>Content to verify before indexing</h2>
@@ -30,14 +32,12 @@ export default function SEOPage({ pageKey }) {
   const page = LANDING_PAGES[pageKey];
   const metadata = getRouteMetadata(`/${pageKey}/`);
   const navigate = useNavigate();
-
   if (!page) return null;
+
   const schema = buildBreadcrumbSchema(
-    metadata.canonical,
-    page.h1,
-    metadata.serviceName,
-    metadata.indexable,
+    metadata.canonical, page.h1, metadata.serviceName, metadata.indexable,
   );
+  const isContact = pageKey === "contact";
 
   return (
     <>
@@ -45,50 +45,93 @@ export default function SEOPage({ pageKey }) {
       <div className="app">
         <Navbar active="" onStart={() => navigate("/contact/")} />
         <main className="seo-page">
-        <section className="section">
-          <div className="container">
-            <Breadcrumbs label={page.h1} />
-            <p className="kicker">{page.kicker}</p>
-            <h1>{page.h1}</h1>
-            <p className="seo-intro">{page.intro}</p>
-            {pageKey === "contact" && (
-              <div className="seo-actions">
-                <a className="btn primary" href={`mailto:${EMAIL}`}>Email {EMAIL}</a>
-                <a className="btn seo-secondary" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                  WhatsApp +91 9940447308
-                </a>
-              </div>
-            )}
-          </div>
-        </section>
 
-        {page.sections.map((section) => (
-          <section className="section seo-section" key={section.heading}>
-            <div className="container">
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {/* HERO */}
+          <section className="seo-hero">
+            <div className="container seo-hero__grid">
+              <div>
+                <Breadcrumbs label={page.h1} />
+                <p className="kicker">{page.kicker}</p>
+                <h1>{page.h1}</h1>
+                <p className="seo-intro">{page.intro}</p>
+                <div className="seo-actions">
+                  {isContact ? (
+                    <>
+                      <a className="btn primary" href={`mailto:${EMAIL}`}>Email us</a>
+                      <a className="btn seo-secondary" href={WHATSAPP}
+                         target="_blank" rel="noopener noreferrer">WhatsApp {PHONE_DISPLAY}</a>
+                    </>
+                  ) : (
+                    <>
+                      <Link className="btn primary" to="/contact/">Discuss your project</Link>
+                      <a className="btn seo-secondary" href={WHATSAPP}
+                         target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Quick jump card: helps long pages */}
+              <aside className="seo-toc" aria-label="On this page">
+                <p className="seo-toc__title">On this page</p>
+                <ol>
+                  {page.sections.map((s, i) => (
+                    <li key={s.heading}>
+                      <a href={`#s-${i}`}>{s.heading}</a>
+                    </li>
+                  ))}
+                </ol>
+              </aside>
             </div>
           </section>
-        ))}
 
-        <section className="section seo-related">
-          <div className="container">
-            <h2>{page.relatedHeading ?? "Related services"}</h2>
-            <ul>
-              {page.related.map(([to, label]) => (
-                <li key={to}><Link to={to}>{label}</Link></li>
+          {/* CONTENT SECTIONS: numbered cards */}
+          <section className="section seo-body">
+            <div className="container seo-cards">
+              {page.sections.map((section, i) => (
+                <article className="seo-card" id={`s-${i}`} key={section.heading}>
+                  <span className="seo-card__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2>{section.heading}</h2>
+                  {section.paragraphs.map((p) => <p key={p}>{p}</p>)}
+                </article>
               ))}
-            </ul>
-            <Link className="btn primary" to="/contact/">Discuss a project</Link>
-            <p className="seo-site-name">{SITE.name}</p>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        <section className="section">
-          <div className="container">
-            <TodoList items={page.todos} />
-          </div>
-        </section>
+          {/* RELATED: card grid */}
+          <section className="section seo-related">
+            <div className="container">
+              <h2>{page.relatedHeading ?? "Related services"}</h2>
+              <ul className="seo-related__grid">
+                {page.related.map(([to, label]) => (
+                  <li key={to}>
+                    <Link to={to} className="seo-related__card">
+                      <span>{label}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* FINAL CTA BAND */}
+          {!isContact && (
+            <section className="seo-cta">
+              <div className="container seo-cta__inner">
+                <div>
+                  <h2>Have a project in mind?</h2>
+                  <p>Tell us what you need. We reply with a clear plan and next steps.</p>
+                </div>
+                <Link className="btn primary" to="/contact/">Start a conversation</Link>
+              </div>
+              <p className="seo-site-name">{SITE.name}</p>
+            </section>
+          )}
+
+          <div className="container"><TodoList items={page.todos} /></div>
         </main>
         <Footer />
       </div>

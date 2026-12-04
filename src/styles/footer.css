@@ -223,7 +223,7 @@
   white-space: nowrap;
   font-size: clamp(54px, 15.5vw, 230px);
   line-height: 0.95;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   margin-top: 55px;
   background: linear-gradient(
     180deg,

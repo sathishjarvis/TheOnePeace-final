@@ -4,7 +4,7 @@ import { Send, X } from "lucide-react";
 
 const PHONE = "919940447308";
 const COMPANY = "The One Peace Technology";
-const quickReplies = ["I want a website", "I need custom software or a CRM", "Tell me about automation and AI"];
+const quickReplies = ["I want a website", "I need custom software", "Tell me about automation and AI", "need a mobile app", "I want to discuss my project"];
 
 const WaIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
@@ -45,7 +45,7 @@ export default function WhatsAppChat() {
             initial={{ opacity: 0, scale: 0.9, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 12 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}>
             <div className="wa-head">
-              <span className="wa-avatar">T1P<i /></span>
+              <span className="wa-avatar">TOP<i /></span>
               <div><b>{COMPANY}</b><small>Online, usually replies in minutes</small></div>
               <button onClick={() => setOpen(false)} aria-label="Close chat"><X size={18} /></button>
             </div>

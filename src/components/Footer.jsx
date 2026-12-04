@@ -82,6 +82,13 @@ export default function Footer() {
               <li key={to}>
                 <MotionLink
                   to={to}
+                  onClick={() => {
+                    window.scrollTo({
+                      top: 0,
+                      left: 0,
+                      behavior: "instant",
+                    });
+                  }}
                   whileHover={{ x: 4, color: "#ffffff" }}
                   className="text-sm inline-block transition-colors"
                 >
@@ -99,6 +106,13 @@ export default function Footer() {
               <li key={to}>
                 <MotionLink
                   to={to}
+                  onClick={() => {
+                    window.scrollTo({
+                      top: 0,
+                      left: 0,
+                      behavior: "instant",
+                    });
+                  }}
                   whileHover={{ x: 4, color: "#ffffff" }}
                   className="text-sm inline-block transition-colors"
                 >
@@ -111,7 +125,7 @@ export default function Footer() {
       </div>
 
       <motion.div className="footer-big" style={{ y: bigY, opacity: bigO }} aria-hidden="true">
-        The One Peace Technology
+        The One Peace <br /> Technology
       </motion.div>
 
       <div className="container footer-bottom">
