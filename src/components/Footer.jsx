@@ -30,6 +30,7 @@ export default function Footer() {
     { label: "Portfolio and products", to: "/portfolio/" },
     { label: "Contact The One Peace Technology", to: "/contact/" },
   ];
+  const sathish = "sathish@theonepeace.in";
 
   return (
     <footer className="footer" ref={ref}>
@@ -51,6 +52,13 @@ export default function Footer() {
             Thoughtful software, practical automation and well-made
             apps for ambitious businesses.
           </p>
+
+          <address className="footer-address">
+            The One Peace Technology<br />
+            No:13, Bharathi Nagar, Auroville Main Road, Kottakuppam, Vanur, Villupuram - 605104<br />
+            <a href="tel:+919940447308">+91 99404 47308</a> ·{" "}
+            <a href={`mailto:${sathish}`}>{sathish}</a>
+          </address>
 
           <div className="footer-socials">
             {[

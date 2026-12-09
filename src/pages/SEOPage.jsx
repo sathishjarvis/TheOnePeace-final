@@ -59,13 +59,13 @@ export default function SEOPage({ pageKey }) {
                     <>
                       <a className="btn primary" href={`mailto:${EMAIL}`}>Email us</a>
                       <a className="btn seo-secondary" href={WHATSAPP}
-                         target="_blank" rel="noopener noreferrer">WhatsApp {PHONE_DISPLAY}</a>
+                        target="_blank" rel="noopener noreferrer">WhatsApp {PHONE_DISPLAY}</a>
                     </>
                   ) : (
                     <>
                       <Link className="btn primary" to="/contact/">Discuss your project</Link>
                       <a className="btn seo-secondary" href={WHATSAPP}
-                         target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+                        target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
                     </>
                   )}
                 </div>
@@ -99,6 +99,17 @@ export default function SEOPage({ pageKey }) {
               ))}
             </div>
           </section>
+
+          {page.faqs?.length > 0 && (
+            <section className="section seo-faq">
+              <div className="container">
+                <h2>Frequently asked questions</h2>
+                {page.faqs.map(([q, a]) => (
+                  <div key={q}><h3>{q}</h3><p>{a}</p></div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* RELATED: card grid */}
           <section className="section seo-related">

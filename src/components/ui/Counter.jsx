@@ -10,5 +10,8 @@ export default function Counter({ to, suffix = "" }) {
     const c = animate(0, to, { duration: 2.2, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, to]);
-  return <span ref={ref}>{n}{suffix}</span>;
+  return <span ref={ref}>
+    <span className="sr-only">{to}{suffix}</span>
+    <span aria-hidden="true">{n}{suffix}</span>
+  </span>
 }

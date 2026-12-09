@@ -207,6 +207,19 @@ export const LANDING_PAGES = {
           "We are in the Pondicherry and Auroville region and also work through video calls and shared prototypes. Projects follow the same steps everywhere: discovery, prototype, milestone build, launch and support. Contact us with a short description of what you want to improve and we will suggest where to start.",
         ],
       },
+      {
+        heading: "Services we offer in Auroville",
+        paragraphs: [
+          "We build websites and online stores, billing and inventory software, CRM and WhatsApp follow-up tools, HRMS for staff records and leave, learning platforms, appointment booking systems, and mobile or desktop apps.",
+          "You can start with one small module, such as billing or a booking form, and add more as your team grows.",
+        ],
+      },
+      {
+        heading: "Why work with a software team in the region",
+        paragraphs: [
+          "Being based in the Pondicherry and Auroville region makes meetings, demos and support simple. For remote work we use video calls and weekly working demos.",
+        ],
+      },
     ],
     faqs: [
       ["Do you serve organisations as well as businesses?", "Yes. Any team that needs a website, a workflow tool or a management system can discuss a project with us."],

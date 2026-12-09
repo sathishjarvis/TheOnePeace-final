@@ -47,7 +47,7 @@ export default function Hero({ onStart, ready }) {
         </motion.p>
 
         <motion.p className="hero-copy" {...rise(ready, 0.75)}>
-          The One Peace Technology is a software company that turn your ideas into powerful digital solutions. From business software and websites to mobile apps, AI automation and digital marketing, we build technology that simplifies your work and helps your business grow.
+          The One Peace Technology is a software company in Pondicherry, serving businesses in Auroville and across India. We turn your ideas into powerful digital solutions, from business software and websites to mobile apps, AI automation and digital marketing.
         </motion.p>
 
         <motion.div className="hero-actions" {...rise(ready, 0.9)}>
